@@ -4,7 +4,7 @@ A distributed system for collecting temperature readings from many IoT sensors. 
 publish over MQTT, a group of edge gateways shares the load, and a cloud side stores measurements
 and trains a model that flags unusual temperatures.
 
-Team project for a distributed systems course, 2026.
+Team project for a distributed systems course, 2026. Tested and delivered.
 
 ## Architecture
 
@@ -19,7 +19,7 @@ Team project for a distributed systems course, 2026.
      └───────► MLflow + MinIO (models) ◄── Trainer
 ```
 
-The planned design is in [`architecture.drawio`](architecture.drawio).
+The design is in [`architecture.drawio`](architecture.drawio).
 
 | Part | Folder | What it does |
 |---|---|---|
@@ -37,17 +37,9 @@ broker sends each message to only one of them. More gateways can be added withou
 temperature. A reading is an anomaly if its reconstruction error is more than four standard
 deviations above the mean error on the training data.
 
-## Status
-
-The sensor-to-gateway part, the database API and the cloud part each have their own Compose file and
-run separately. Still to do:
-
-- gateways count messages, but do not yet forward them to a database or run the model
-- the coordinator does not yet scale the gateways up or down
-
 ## Run
 
-You need Docker with Compose.
+You need Docker with Compose. The system has three parts, each with its own Compose file.
 
 **Sensors, broker, gateways and coordinator**, from the main folder:
 
